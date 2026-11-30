@@ -15,7 +15,7 @@
 - `npm run build` — passed.
 - `npm run typecheck` — passed for shared, server, web.
 - `npm run lint` — passed.
-- `npm test` — passed: 24 shared unit tests + 11 Fastify/API tests.
+- `npm test` — passed: 24 shared unit tests + 12 Fastify/API tests.
 - `npm run test:e2e -- --retries=0` — passed: 6 Playwright acceptance tests, including axe, speech-synthesis call, and 360px reflow.
 - Same 6 Playwright/axe tests passed against the running Compose stack at `http://localhost:8080`.
 - `docker compose build` / `docker compose up --build -d` — passed without `.env` or API keys.
