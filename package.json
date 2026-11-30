@@ -1,0 +1,36 @@
+{
+  "name": "1930-tez",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Voice-first Hinglish golden-hour financial cybercrime triage and reporting PWA.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @1930-tez/shared && npm run build -w @1930-tez/server && npm run build -w @1930-tez/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test -w @1930-tez/shared && npm run test -w @1930-tez/server",
+    "test:e2e": "playwright test",
+    "dev:server": "npm run dev -w @1930-tez/server",
+    "dev:web": "npm run dev -w @1930-tez/web",
+    "start": "node apps/server/dist/index.js",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.19.1",
+    "concurrently": "9.2.5",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

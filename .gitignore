@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+.npm/
+
+# builds
+dist/
+coverage/
+*.tsbuildinfo
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# runtime data
+data/
+/data/
+
+# test artifacts
+playwright-report/
+test-results/
+blob-report/
+test-data/
+**/test-data/
+**/debug-data/
+.vite/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*

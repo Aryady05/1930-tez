@@ -1,0 +1,45 @@
+# Build context hygiene: the image installs its own dependencies inside the container,
+# so host node_modules / dist must never be copied (that would leak Windows or macOS
+# native binaries into a Linux image).
+node_modules
+**/node_modules
+dist
+**/dist
+*.tsbuildinfo
+
+# VCS, CI and editor noise
+.git
+.github
+.githooks
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Secrets. .env.example is safe to include (no real values).
+.env
+.env.*
+!.env.example
+
+# Runtime data and logs
+data
+/data
+**/test-data
+**/debug-data
+*.log
+npm-debug.log*
+
+# Tests and generated test output
+tests
+e2e
+coverage
+playwright-report
+test-results
+blob-report
+playwright.config.ts
+
+# Docs and screenshots are not needed to build the image
+docs
+docs/screenshots
+AGENTS.md
+README.md

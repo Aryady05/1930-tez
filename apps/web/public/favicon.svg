@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="1930-Tez seal">
+  <rect width="64" height="64" fill="#FAF8F3"/>
+  <rect x="4" y="4" width="56" height="56" fill="#102A43"/>
+  <rect x="7" y="7" width="50" height="50" fill="none" stroke="#D92D20" stroke-width="2"/>
+  <text x="32" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FAF8F3">1930</text>
+  <line x1="20" y1="41" x2="44" y2="41" stroke="#FAF8F3" stroke-width="1.2"/>
+  <text x="32" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1" fill="#D92D20">TEZ</text>
+</svg>

@@ -1,0 +1,50 @@
+# 1930-Tez — judge path: `docker compose up --build` then open http://localhost:8080
+# Works from a clean clone with no .env and no API keys.
+#
+# One container, one published port, one named volume at /data.
+# The server always listens on 8080 inside the container; PORT only chooses the
+# host port that is published.
+
+name: 1930-tez
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 1930-tez:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Container-internal listener. Do not change: healthcheck and port mapping assume 8080.
+      PORT: "8080"
+      DATA_DIR: /data
+      # Empty GEMINI_API_KEY is valid: the deterministic fallback extractor runs.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      LLM_MODE: ${LLM_MODE:-auto}
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - 1930tez-data:/data
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  1930tez-data:

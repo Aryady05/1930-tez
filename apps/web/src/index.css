@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+
+@theme {
+  --color-paper: #faf8f3;
+  --color-paper-deep: #f2ede3;
+  --color-ink: #111315;
+  --color-ink-soft: #3b4146;
+  --color-rule: #c9c2b5;
+  --color-navy: #102a43;
+  --color-navy-deep: #0b1f33;
+  --color-signal: #d92d20;
+  --color-signal-dark: #a61b12;
+  --color-verified: #067647;
+  --color-verified-pale: #e7f6ec;
+  --color-warning: #92400e;
+  --color-warning-pale: #fef3c7;
+  --font-body: "Atkinson Hyperlegible", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-data: "JetBrains Mono", monospace;
+  --font-hindi: "Noto Sans Devanagari", sans-serif;
+  --shadow-stamp: 4px 4px 0 #111315;
+  --shadow-stamp-red: 4px 4px 0 #a61b12;
+}
+
+:root { font-family: var(--font-body); font-synthesis: none; text-rendering: optimizeLegibility; font-size: 18px; }
+* { box-sizing: border-box; }
+html { background: var(--color-paper); scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background-color: var(--color-paper); color: var(--color-ink); line-height: 1.5; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+:focus-visible { outline: 4px solid var(--color-signal); outline-offset: 3px; }
+::selection { color: white; background: var(--color-navy); }
+.font-hindi { font-family: var(--font-hindi); }
+.font-data { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.text-xs, .text-sm { font-size: 16px; }
+.text-\[10px\] { font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: white !important; color: #111 !important; font-size: 12pt; }
+  .app-shell { display: none !important; }
+  .print-dossier { display: block !important; color: #111; }
+  .print-dossier * { color: #111 !important; background: transparent !important; box-shadow: none !important; }
+  .print-page-break { break-before: page; }
+  .print-avoid-break { break-inside: avoid; }
+  a { text-decoration: none; }
+}
